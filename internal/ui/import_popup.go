@@ -3767,7 +3767,11 @@ func (m *model) focusImportFilePickerTarget() {
 }
 
 func importFilePickerFilesLoaded(picker *filepicker.Model) bool {
-	value := reflect.ValueOf(picker)
+	value, ok := importFilePickerValue(picker)
+	if !ok {
+		return false
+	}
+
 	field := value.FieldByName("files")
 
 	return field.IsValid() && field.Kind() == reflect.Slice && field.Len() > 0
@@ -3814,7 +3818,10 @@ func importFilePickerSortedEntries(directory string, showHidden bool) []os.DirEn
 }
 
 func importFilePickerSelectedIndex(picker *filepicker.Model) int {
-	value := reflect.ValueOf(picker)
+	value, ok := importFilePickerValue(picker)
+	if !ok {
+		return -1
+	}
 
 	field := value.FieldByName("selected")
 	if !field.IsValid() || field.Kind() != reflect.Int {
@@ -3822,6 +3829,24 @@ func importFilePickerSelectedIndex(picker *filepicker.Model) int {
 	}
 
 	return int(field.Int())
+}
+
+func importFilePickerValue(picker *filepicker.Model) (reflect.Value, bool) {
+	if picker == nil {
+		return reflect.Value{}, false
+	}
+
+	value := reflect.ValueOf(picker)
+	if value.IsNil() {
+		return reflect.Value{}, false
+	}
+
+	value = value.Elem()
+	if value.Kind() != reflect.Struct {
+		return reflect.Value{}, false
+	}
+
+	return value, true
 }
 
 func (component popupUpdateComponent) updateImportFormatPopup(msg tea.KeyMsg) (tea.Model, tea.Cmd) {

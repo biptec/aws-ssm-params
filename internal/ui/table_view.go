@@ -439,15 +439,6 @@ func (component tableViewComponent) renderListBlock() string {
 		lines = append(lines, "")
 	}
 
-	if m.filterMode || m.effectiveFilter != "" {
-		lines = append(lines, m.divider(divider))
-		if m.filterMode {
-			lines = append(lines, m.filterLine())
-		} else {
-			lines = append(lines, m.filteredLine())
-		}
-	}
-
 	return m.renderBox(title, lines, m.listBlockHeight())
 }
 
@@ -736,11 +727,6 @@ func (component tableViewComponent) selectedParameterBlockHeight() int {
 
 func (component tableViewComponent) listBodyHeight() int {
 	m := component.model
-	// Top/bottom border + header + header divider + optional local filter lines.
-	reserved := 4
-	if m.filterMode || m.effectiveFilter != "" {
-		reserved += 2
-	}
-
-	return max(3, m.listBlockHeight()-reserved)
+	// Top/bottom border + header + header divider.
+	return max(3, m.listBlockHeight()-4)
 }

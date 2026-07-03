@@ -1,0 +1,20 @@
+[
+  {
+    "name": "/app-infra/dev/orion/api/PUBLIC_BASE_URL",
+    "region": "eu-west-1",
+    "type": "String",
+    "tier": "Standard",
+    "dataType": "text",
+    "description": "Public API endpoint for dev, imported from a TUI file",
+    "value": "https://api.dev.example.com/v2"
+  },
+  {
+    "name": "/app-infra/stage/orion/worker/QUEUE_URL",
+    "region": "eu-west-1",
+    "type": "String",
+    "tier": "Standard",
+    "dataType": "text",
+    "description": "Stage worker queue URL imported from a TUI file",
+    "value": "https://sqs.eu-west-1.amazonaws.com/123456789012/orion-stage-worker"
+  }
+]

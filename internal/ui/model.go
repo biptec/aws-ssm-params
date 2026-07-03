@@ -1327,16 +1327,50 @@ func (m model) filteredLine() string {
 	return newStyleRenderer(m).filteredLine()
 }
 
+func (m model) footerContextLine() string {
+	if m.screen != screenMain {
+		return ""
+	}
+
+	if m.filterMode {
+		return m.filterLine()
+	}
+
+	if m.effectiveFilter != "" {
+		return m.filteredLine()
+	}
+
+	return ""
+}
+
 func (m model) renderFooterWithStatus(text string) string {
 	footer := m.renderFooter(text)
 
 	status := m.renderStatusMessage()
+	contextLine := m.footerContextLine()
+
 	if status == "" {
 		if m.activePopup != popupNone {
+			if contextLine != "" {
+				return strings.Join([]string{" ", "", contextLine, "", footer, " "}, "\n")
+			}
+
 			return strings.Join([]string{" ", "", " ", footer, " "}, "\n")
 		}
 
+		if contextLine != "" {
+			return strings.Join([]string{contextLine, "", footer, " "}, "\n")
+		}
+
 		return strings.Join([]string{" ", footer, " "}, "\n")
+	}
+
+	if contextLine != "" {
+		if m.activePopup != popupNone {
+			return strings.Join([]string{" ", status, contextLine, "", footer, " "}, "\n")
+		}
+
+		return strings.Join([]string{status, contextLine, "", footer, " "}, "\n")
 	}
 
 	return strings.Join([]string{" ", status, " ", footer, " "}, "\n")
