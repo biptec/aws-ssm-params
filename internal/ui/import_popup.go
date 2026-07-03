@@ -3347,6 +3347,10 @@ func (component popupUpdateComponent) updateImportFilePickerPopup(msg tea.KeyMsg
 		return (&m).chooseImportFilePickerSelection(msg)
 	}
 
+	if importEnterKey(key) {
+		return (&m).openOrApplyImportFilePickerSelection(msg)
+	}
+
 	var cmd tea.Cmd
 
 	previousDirectory := m.importFilePicker.CurrentDirectory
@@ -3657,6 +3661,28 @@ func (m *model) chooseImportFilePickerSelection(msg tea.KeyMsg) (tea.Model, tea.
 	m.updateImportFilePickerWidthOnDirectoryChange(previousDirectory)
 
 	return *m, cmd
+}
+
+func (m *model) openOrApplyImportFilePickerSelection(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
+	path, ok := importFilePickerSelectedPath(&m.importFilePicker)
+	if !ok {
+		return m.chooseImportFilePickerSelection(msg)
+	}
+
+	info, err := os.Stat(path)
+	if err == nil && info.IsDir() {
+		return *m, m.changeImportFilePickerDirectory(path)
+	}
+
+	if err != nil {
+		m.warningMessage = "Cannot select " + path
+
+		return *m, nil
+	}
+
+	m.applyImportFilePickerPath(path)
+
+	return *m, nil
 }
 
 func (m *model) updateImportFilePickerWidthOnDirectoryChange(previousDirectory string) {
