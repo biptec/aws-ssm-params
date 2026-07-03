@@ -1316,6 +1316,45 @@ func TestImportSelectorsUpdateParentPopupValues(t *testing.T) {
 	assert.Contains(t, m.View(), "Format:     JSON")
 }
 
+func TestImportFilePickerEnterAppliesSelectedFile(t *testing.T) {
+	dir := t.TempDir()
+	filePath := filepath.Join(dir, "import.json")
+	require.NoError(t, os.WriteFile(filePath, []byte(`[]`), 0o600))
+
+	m := newModel(context.Background(), nil, nil, &Options{NoColor: true})
+	m.openImportPopup()
+	m.importFilePicker = newImportFilePicker(&m.opts)
+	m.importFilePicker.CurrentDirectory = dir
+	m.importFilePickerTarget = filePickerTargetImportFile
+	m.pushNestedPopup(popupImportFilePicker)
+
+	updated, _ := m.updateImportFilePickerPopup(tea.KeyMsg{Type: tea.KeyEnter})
+	m = updated.(model)
+
+	assert.Equal(t, popupImportFile, m.activePopup)
+	assert.Equal(t, importShortestDisplayPathForPicker(filePath), m.importFilePathInput.Value())
+	assert.Equal(t, importFormatJSON, m.importFormat)
+}
+
+func TestImportFilePickerEnterOpensSelectedDirectory(t *testing.T) {
+	dir := t.TempDir()
+	childDir := filepath.Join(dir, "child")
+	require.NoError(t, os.Mkdir(childDir, 0o750))
+
+	m := newModel(context.Background(), nil, nil, &Options{NoColor: true})
+	m.openImportPopup()
+	m.importFilePicker = newImportFilePicker(&m.opts)
+	m.importFilePicker.CurrentDirectory = dir
+	m.importFilePickerTarget = filePickerTargetImportFile
+	m.pushNestedPopup(popupImportFilePicker)
+
+	updated, _ := m.updateImportFilePickerPopup(tea.KeyMsg{Type: tea.KeyEnter})
+	m = updated.(model)
+
+	assert.Equal(t, popupImportFilePicker, m.activePopup)
+	assert.Equal(t, importAbsolutePath(childDir), m.importFilePicker.CurrentDirectory)
+}
+
 func TestImportRadioSelectorsMoveSelectedMarkerWithCursor(t *testing.T) {
 	m := newModel(context.Background(), nil, nil, &Options{NoColor: true})
 	m.screen = screenMain

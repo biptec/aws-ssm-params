@@ -8,8 +8,14 @@ Terminal UI and automation-friendly CLI for AWS Systems Manager Parameter Store.
 - **scriptable automation** with stable stdout formats for backup, migration, CI/CD, and environment generation.
 
 <p align="center">
-  <img src="docs/assets/screens/01-main-inventory.svg" alt="aws-ssm-params TUI inventory screen" width="900">
+  <img src="docs/assets/demo/tui-demo.gif" alt="Real aws-ssm-params TUI demo with filtering, editing, import, and export" width="900">
 </p>
+
+The demo above was recorded from a real TUI session against fake SSM parameters:
+
+```bash
+asciinema play docs/assets/demo/tui-demo.cast
+```
 
 ## Table of contents
 

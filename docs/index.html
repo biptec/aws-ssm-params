@@ -43,7 +43,7 @@
           <div class="terminal-command" aria-label="Homebrew install command"><span>$</span> brew install biptec/tools/aws-ssm-params</div>
         </div>
         <figure class="terminal-card">
-          <img src="assets/screens/01-main-inventory.svg" alt="TUI inventory table showing AWS SSM parameters" />
+          <img src="assets/demo/tui-demo.gif" alt="Real TUI demo showing filtering, editing, import, and export" />
         </figure>
       </div>
     </section>
@@ -368,28 +368,32 @@ aws-ssm-params \
     <section class="section" id="tui">
       <div class="section-heading">
         <p class="eyebrow">Command: tui</p>
-        <h2>Interactive inventory, editing, sorting, and deletion.</h2>
+        <h2>Interactive inventory, staged changes, import, and export.</h2>
+        <p>
+          The screenshots below come from a real terminal session with fake demo SSM parameters.
+          Replay the session locally with <code>asciinema play docs/assets/demo/tui-demo.cast</code>.
+        </p>
       </div>
       <div class="screen-grid">
         <figure class="screen-card wide">
-          <img src="assets/screens/01-main-inventory.svg" alt="Main TUI inventory" />
-          <figcaption>Main inventory view with row status, optional columns, and shortcuts.</figcaption>
+          <img src="assets/demo/tui-demo.gif" alt="Real TUI workflow recording" />
+          <figcaption>Recorded workflow: filter parameters, inspect/edit one value, stage an import, and open export.</figcaption>
         </figure>
         <figure class="screen-card">
-          <img src="assets/screens/02-details.svg" alt="TUI details panel" />
-          <figcaption>Details panel for selected parameter metadata and value information.</figcaption>
+          <img src="assets/demo/tui-details.png" alt="TUI details and editor popup" />
+          <figcaption>Details and edit popup with decrypted fake demo values.</figcaption>
         </figure>
         <figure class="screen-card">
-          <img src="assets/screens/06-edit-parameter.svg" alt="TUI edit parameter form" />
-          <figcaption>Edit values, descriptions, policies, tier, type, overwrite behavior, and data type.</figcaption>
+          <img src="assets/demo/tui-import.png" alt="TUI import from file popup" />
+          <figcaption>Import from file uses the same mapping and format concepts as CLI import.</figcaption>
         </figure>
         <figure class="screen-card">
-          <img src="assets/screens/03-columns-popup.svg" alt="TUI columns popup" />
-          <figcaption>Columns popup for table density and audit views.</figcaption>
+          <img src="assets/demo/tui-imported.png" alt="TUI staged imported changes" />
+          <figcaption>Imported records are staged locally as <code>MOD</code> and <code>NEW</code> until pushed.</figcaption>
         </figure>
         <figure class="screen-card">
-          <img src="assets/screens/04-sort-popup.svg" alt="TUI sort popup" />
-          <figcaption>Sort by visible columns and toggle direction.</figcaption>
+          <img src="assets/demo/tui-export.png" alt="TUI export to file popup" />
+          <figcaption>Export visible parameters to dotenv, JSON, or YAML from inside the TUI.</figcaption>
         </figure>
       </div>
       <div class="table-wrap">
